@@ -3,8 +3,8 @@
 	"credit": "Made with Blockbench",
 	"texture_size": [64, 64],
 	"textures": {
-		"0": "smokeleafeg:block/cookie_ovan",
-		"particle": "smokeleafeg:block/cookie_ovan"
+		"0": "smokeleafeg:block/cookie_oven",
+		"particle": "smokeleafeg:block/cookie_oven"
 	},
 	"elements": [
 		{
