@@ -3,8 +3,8 @@
 	"credit": "Made with Blockbench",
 	"texture_size": [64, 64],
 	"textures": {
-		"0": "germination_table",
-		"particle": "germination_table"
+		"0": "smokeleafeg:item/germination_table",
+		"particle": "smokeleafeg:item/germination_table"
 	},
 	"elements": [
 		{
