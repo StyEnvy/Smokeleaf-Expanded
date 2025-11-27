@@ -1,0 +1,36 @@
+{
+  "parent": "smokeleafeg:root",
+  "display": {
+    "icon": {
+      "id": "smokeleafeg:dreambloom_seeds"
+    },
+    "title": {
+      "text": "Green Thumb"
+    },
+    "description": {
+      "text": "Plant your first smokeleaf crop"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "plant_crop": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "block": {
+          "blocks": [
+            "smokeleafeg:dreambloom_crop",
+            "smokeleafeg:amethyst_haze_crop",
+            "smokeleafeg:cloudpetal_crop",
+            "smokeleafeg:crimson_emberleaf_crop",
+            "smokeleafeg:daydream_bloom_crop",
+            "smokeleafeg:runegrass_crop",
+            "smokeleafeg:skybud_crop",
+            "smokeleafeg:driftleaf_crop",
+            "smokeleafeg:midnight_glow_crop",
+            "smokeleafeg:alchemist_ash_crop"
+          ]
+        }
+      }
+    }
+  }
+}

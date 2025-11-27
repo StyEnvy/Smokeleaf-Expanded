@@ -1,0 +1,62 @@
+{
+  "parent": "smokeleafeg:farming/green_thumb",
+  "display": {
+    "icon": {
+      "id": "smokeleafeg:cloudpetal"
+    },
+    "title": {
+      "text": "Harvest Moon"
+    },
+    "description": {
+      "text": "Harvest a fully grown smokeleaf plant"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "harvest": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "smokeleafeg:dreambloom",
+              "smokeleafeg:amethyst_haze",
+              "smokeleafeg:cloudpetal",
+              "smokeleafeg:crimson_emberleaf",
+              "smokeleafeg:daydream_bloom",
+              "smokeleafeg:runegrass",
+              "smokeleafeg:skybud",
+              "smokeleafeg:driftleaf",
+              "smokeleafeg:midnight_glow",
+              "smokeleafeg:alchemist_ash"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "smokeleafeg:brewing/dreambloom_cookie",
+      "smokeleafeg:brewing/dreambloom_potion",
+      "smokeleafeg:brewing/amethyst_haze_cookie",
+      "smokeleafeg:brewing/amethyst_haze_potion",
+      "smokeleafeg:brewing/cloudpetal_cookie",
+      "smokeleafeg:brewing/cloudpetal_potion",
+      "smokeleafeg:brewing/crimson_emberleaf_cookie",
+      "smokeleafeg:brewing/crimson_emberleaf_potion",
+      "smokeleafeg:brewing/daydream_bloom_cookie",
+      "smokeleafeg:brewing/daydream_bloom_potion",
+      "smokeleafeg:brewing/runegrass_cookie",
+      "smokeleafeg:brewing/runegrass_potion",
+      "smokeleafeg:brewing/skybud_cookie",
+      "smokeleafeg:brewing/skybud_potion",
+      "smokeleafeg:brewing/driftleaf_cookie",
+      "smokeleafeg:brewing/driftleaf_potion",
+      "smokeleafeg:brewing/midnight_glow_cookie",
+      "smokeleafeg:brewing/midnight_glow_potion",
+      "smokeleafeg:brewing/alchemist_ash_cookie",
+      "smokeleafeg:brewing/alchemist_ash_potion"
+    ]
+  }
+}

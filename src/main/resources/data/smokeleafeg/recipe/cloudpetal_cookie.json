@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WCW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:wheat"
+    },
+    "C": {
+      "item": "smokeleafeg:cloudpetal"
+    }
+  },
+  "result": {
+    "id": "smokeleafeg:cloudpetal_cookie",
+    "count": 8
+  }
+}

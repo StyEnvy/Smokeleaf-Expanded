@@ -1,0 +1,129 @@
+{
+  "parent": "smokeleafeg:brewing/alternative_medicine",
+  "display": {
+    "icon": {
+      "id": "smokeleafeg:runegrass_potion"
+    },
+    "title": {
+      "text": "Potion Master"
+    },
+    "description": {
+      "text": "Brew all 10 smokeleaf potions"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "dreambloom_potion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:dreambloom_potion"]
+          }
+        ]
+      }
+    },
+    "amethyst_haze_potion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:amethyst_haze_potion"]
+          }
+        ]
+      }
+    },
+    "cloudpetal_potion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:cloudpetal_potion"]
+          }
+        ]
+      }
+    },
+    "crimson_emberleaf_potion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:crimson_emberleaf_potion"]
+          }
+        ]
+      }
+    },
+    "daydream_bloom_potion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:daydream_bloom_potion"]
+          }
+        ]
+      }
+    },
+    "runegrass_potion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:runegrass_potion"]
+          }
+        ]
+      }
+    },
+    "skybud_potion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:skybud_potion"]
+          }
+        ]
+      }
+    },
+    "driftleaf_potion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:driftleaf_potion"]
+          }
+        ]
+      }
+    },
+    "midnight_glow_potion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:midnight_glow_potion"]
+          }
+        ]
+      }
+    },
+    "alchemist_ash_potion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:alchemist_ash_potion"]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["dreambloom_potion"],
+    ["amethyst_haze_potion"],
+    ["cloudpetal_potion"],
+    ["crimson_emberleaf_potion"],
+    ["daydream_bloom_potion"],
+    ["runegrass_potion"],
+    ["skybud_potion"],
+    ["driftleaf_potion"],
+    ["midnight_glow_potion"],
+    ["alchemist_ash_potion"]
+  ]
+}

@@ -3,6 +3,7 @@ package com.styenvy.smokeleaf;
 import com.styenvy.smokeleaf.block.ModBlocks;
 import com.styenvy.smokeleaf.item.ModCreativeTabs;
 import com.styenvy.smokeleaf.item.ModItems;
+import com.styenvy.smokeleaf.potion.ModBrewingRecipes;
 import com.styenvy.smokeleaf.potion.ModPotions;
 import com.styenvy.smokeleaf.villager.ModPOITypes;
 import com.styenvy.smokeleaf.villager.ModVillagers;
@@ -39,6 +40,7 @@ public class SmokeLeafEG {
 
         // GAME-bus listeners (no annotations needed)
         NeoForge.EVENT_BUS.addListener(ModVillagerTrades::onVillagerTrades);
+        NeoForge.EVENT_BUS.addListener(ModBrewingRecipes::onRegisterBrewing);
 
         LOGGER.info("SmokeLeaf Expanded mod initialized!");
     }

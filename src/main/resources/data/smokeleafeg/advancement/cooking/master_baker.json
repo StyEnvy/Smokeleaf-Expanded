@@ -1,0 +1,129 @@
+{
+  "parent": "smokeleafeg:cooking/baked_goods",
+  "display": {
+    "icon": {
+      "id": "smokeleafeg:runegrass_cookie"
+    },
+    "title": {
+      "text": "Master Baker"
+    },
+    "description": {
+      "text": "Craft all 10 cookie types"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "dreambloom_cookie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:dreambloom_cookie"]
+          }
+        ]
+      }
+    },
+    "amethyst_haze_cookie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:amethyst_haze_cookie"]
+          }
+        ]
+      }
+    },
+    "cloudpetal_cookie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:cloudpetal_cookie"]
+          }
+        ]
+      }
+    },
+    "crimson_emberleaf_cookie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:crimson_emberleaf_cookie"]
+          }
+        ]
+      }
+    },
+    "daydream_bloom_cookie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:daydream_bloom_cookie"]
+          }
+        ]
+      }
+    },
+    "runegrass_cookie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:runegrass_cookie"]
+          }
+        ]
+      }
+    },
+    "skybud_cookie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:skybud_cookie"]
+          }
+        ]
+      }
+    },
+    "driftleaf_cookie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:driftleaf_cookie"]
+          }
+        ]
+      }
+    },
+    "midnight_glow_cookie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:midnight_glow_cookie"]
+          }
+        ]
+      }
+    },
+    "alchemist_ash_cookie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:alchemist_ash_cookie"]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["dreambloom_cookie"],
+    ["amethyst_haze_cookie"],
+    ["cloudpetal_cookie"],
+    ["crimson_emberleaf_cookie"],
+    ["daydream_bloom_cookie"],
+    ["runegrass_cookie"],
+    ["skybud_cookie"],
+    ["driftleaf_cookie"],
+    ["midnight_glow_cookie"],
+    ["alchemist_ash_cookie"]
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WEW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:wheat"
+    },
+    "E": {
+      "item": "smokeleafeg:crimson_emberleaf"
+    }
+  },
+  "result": {
+    "id": "smokeleafeg:crimson_emberleaf_cookie",
+    "count": 8
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WDW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:wheat"
+    },
+    "D": {
+      "item": "smokeleafeg:daydream_bloom"
+    }
+  },
+  "result": {
+    "id": "smokeleafeg:daydream_bloom_cookie",
+    "count": 8
+  }
+}

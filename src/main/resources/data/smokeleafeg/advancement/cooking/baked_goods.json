@@ -1,0 +1,38 @@
+{
+  "parent": "smokeleafeg:cooking/cookie_connoisseur",
+  "display": {
+    "icon": {
+      "id": "smokeleafeg:cloudpetal_cookie"
+    },
+    "title": {
+      "text": "Baked Goods"
+    },
+    "description": {
+      "text": "Bake your first smokeleaf cookie"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "craft_cookie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "smokeleafeg:dreambloom_cookie",
+              "smokeleafeg:amethyst_haze_cookie",
+              "smokeleafeg:cloudpetal_cookie",
+              "smokeleafeg:crimson_emberleaf_cookie",
+              "smokeleafeg:daydream_bloom_cookie",
+              "smokeleafeg:runegrass_cookie",
+              "smokeleafeg:skybud_cookie",
+              "smokeleafeg:driftleaf_cookie",
+              "smokeleafeg:midnight_glow_cookie",
+              "smokeleafeg:alchemist_ash_cookie"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

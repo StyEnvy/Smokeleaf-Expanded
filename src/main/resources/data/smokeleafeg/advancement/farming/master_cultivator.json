@@ -1,0 +1,129 @@
+{
+  "parent": "smokeleafeg:farming/harvest_moon",
+  "display": {
+    "icon": {
+      "id": "smokeleafeg:runegrass"
+    },
+    "title": {
+      "text": "Master Cultivator"
+    },
+    "description": {
+      "text": "Obtain all 10 types of smokeleaf"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "dreambloom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:dreambloom"]
+          }
+        ]
+      }
+    },
+    "amethyst_haze": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:amethyst_haze"]
+          }
+        ]
+      }
+    },
+    "cloudpetal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:cloudpetal"]
+          }
+        ]
+      }
+    },
+    "crimson_emberleaf": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:crimson_emberleaf"]
+          }
+        ]
+      }
+    },
+    "daydream_bloom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:daydream_bloom"]
+          }
+        ]
+      }
+    },
+    "runegrass": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:runegrass"]
+          }
+        ]
+      }
+    },
+    "skybud": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:skybud"]
+          }
+        ]
+      }
+    },
+    "driftleaf": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:driftleaf"]
+          }
+        ]
+      }
+    },
+    "midnight_glow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:midnight_glow"]
+          }
+        ]
+      }
+    },
+    "alchemist_ash": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:alchemist_ash"]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["dreambloom"],
+    ["amethyst_haze"],
+    ["cloudpetal"],
+    ["crimson_emberleaf"],
+    ["daydream_bloom"],
+    ["runegrass"],
+    ["skybud"],
+    ["driftleaf"],
+    ["midnight_glow"],
+    ["alchemist_ash"]
+  ]
+}

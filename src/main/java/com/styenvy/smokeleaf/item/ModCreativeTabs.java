@@ -61,7 +61,6 @@ public class ModCreativeTabs {
                         output.accept(ModItems.ALCHEMIST_ASH_COOKIE.get());
 
                         // Potions
-                        output.accept(ModItems.EMPTY_SMOKELEAF_POTION.get());
                         output.accept(ModItems.DREAMBLOOM_POTION.get());
                         output.accept(ModItems.AMETHYST_HAZE_POTION.get());
                         output.accept(ModItems.CLOUDPETAL_POTION.get());

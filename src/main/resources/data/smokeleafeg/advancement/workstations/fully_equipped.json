@@ -1,0 +1,41 @@
+{
+  "parent": "smokeleafeg:root",
+  "display": {
+    "icon": {
+      "id": "smokeleafeg:germination_table"
+    },
+    "title": {
+      "text": "Fully Equipped"
+    },
+    "description": {
+      "text": "Craft both workstations"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "cookie_oven": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:cookie_oven"]
+          }
+        ]
+      }
+    },
+    "germination_table": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:germination_table"]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["cookie_oven"],
+    ["germination_table"]
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "parent": "smokeleafeg:root",
+  "display": {
+    "icon": {
+      "id": "smokeleafeg:cookie_oven"
+    },
+    "title": {
+      "text": "Cookie Connoisseur"
+    },
+    "description": {
+      "text": "Craft a Cookie Oven"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "craft_oven": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["smokeleafeg:cookie_oven"]
+          }
+        ]
+      }
+    }
+  }
+}

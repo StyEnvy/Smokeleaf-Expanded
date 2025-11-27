@@ -59,10 +59,6 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> COOKIE_TRAY = ITEMS.register("cookie_tray",
             () -> new Item(new Item.Properties().stacksTo(16)));
 
-    // ==================== SMOKELEAF POTIONS ====================
-    public static final DeferredHolder<Item, Item> EMPTY_SMOKELEAF_POTION = ITEMS.register("empty_smokeleaf_potion",
-            () -> new Item(new Item.Properties().stacksTo(16)));
-
     // Use ResourceKey<Potion> suppliers (matches SmokeleafPotionItem)
     public static final DeferredHolder<Item, Item> CLOUDPETAL_POTION = ITEMS.register("cloudpetal_potion",
             () -> new SmokeleafPotionItem(() -> SmokeleafPotionItem.key(SmokeLeafEG.MODID, "cloudpetal"),

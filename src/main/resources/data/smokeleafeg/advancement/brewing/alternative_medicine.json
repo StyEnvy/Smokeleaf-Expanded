@@ -1,0 +1,38 @@
+{
+  "parent": "smokeleafeg:root",
+  "display": {
+    "icon": {
+      "id": "smokeleafeg:cloudpetal_potion"
+    },
+    "title": {
+      "text": "Alternative Medicine"
+    },
+    "description": {
+      "text": "Brew your first smokeleaf potion"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "brew_potion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "smokeleafeg:dreambloom_potion",
+              "smokeleafeg:amethyst_haze_potion",
+              "smokeleafeg:cloudpetal_potion",
+              "smokeleafeg:crimson_emberleaf_potion",
+              "smokeleafeg:daydream_bloom_potion",
+              "smokeleafeg:runegrass_potion",
+              "smokeleafeg:skybud_potion",
+              "smokeleafeg:driftleaf_potion",
+              "smokeleafeg:midnight_glow_potion",
+              "smokeleafeg:alchemist_ash_potion"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

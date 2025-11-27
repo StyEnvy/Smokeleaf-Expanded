@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "smokeleafeg:cloudpetal"
+    },
+    "title": {
+      "text": "Smokeleaf Cultivation"
+    },
+    "description": {
+      "text": "Begin your journey into smokeleaf farming"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png"
+  },
+  "criteria": {
+    "has_any_seed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "smokeleafeg:dreambloom_seeds",
+              "smokeleafeg:amethyst_haze_seeds",
+              "smokeleafeg:cloudpetal_seeds",
+              "smokeleafeg:crimson_emberleaf_seeds",
+              "smokeleafeg:daydream_bloom_seeds",
+              "smokeleafeg:runegrass_seeds",
+              "smokeleafeg:skybud_seeds",
+              "smokeleafeg:driftleaf_seeds",
+              "smokeleafeg:midnight_glow_seeds",
+              "smokeleafeg:alchemist_ash_seeds"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
