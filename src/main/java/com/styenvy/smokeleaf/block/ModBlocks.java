@@ -19,12 +19,14 @@ public class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.STONE)
                     .strength(3.5F)
+                    .noOcclusion()
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.STONE)));
 
     public static final DeferredHolder<Block, Block> GERMINATION_TABLE = BLOCKS.register("germination_table",
             () -> new Block(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
+                    .noOcclusion()
                     .strength(2.5F)
                     .sound(SoundType.WOOD)));
 
