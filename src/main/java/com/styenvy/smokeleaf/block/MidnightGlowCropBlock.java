@@ -29,6 +29,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.level.BlockGetter;
+import net.neoforged.neoforge.common.CommonHooks;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
@@ -91,9 +92,11 @@ public class MidnightGlowCropBlock extends CropBlock {
         if (level.getRawBrightness(pos, 0) >= 9) {
             int age = this.getAge(state);
             if (age < this.getMaxAge()) {
-                float speed = getGrowthSpeed(this, level, pos);
-                if (random.nextInt((int)(25.0F / speed) + 1) == 0) {
+                float speed = getGrowthSpeed(state, level, pos);
+                boolean shouldGrow = random.nextInt((int)(25.0F / speed) + 1) == 0;
+                if (CommonHooks.canCropGrow(level, pos, state, shouldGrow)) {
                     applyAge(level, pos, state, age + 1);
+                    CommonHooks.fireCropGrowPost(level, pos, state);
                 }
             }
         }

@@ -30,6 +30,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.level.BlockGetter;
+import net.neoforged.neoforge.common.CommonHooks;
 import org.jetbrains.annotations.NotNull;
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -97,9 +98,11 @@ public class AlchemistAshCropBlock extends CropBlock {
         if (level.getRawBrightness(pos, 0) >= 9) {
             int age = this.getAge(state);
             if (age < this.getMaxAge()) {
-                float speed = getGrowthSpeed(this, level, pos);
-                if (random.nextInt((int)(25.0F / speed) + 1) == 0) {
+                float speed = getGrowthSpeed(state, level, pos);
+                boolean shouldGrow = random.nextInt((int)(25.0F / speed) + 1) == 0;
+                if (CommonHooks.canCropGrow(level, pos, state, shouldGrow)) {
                     applyAge(level, pos, state, age + 1);
+                    CommonHooks.fireCropGrowPost(level, pos, state);
                 }
             }
         }
@@ -111,10 +114,7 @@ public class AlchemistAshCropBlock extends CropBlock {
             BlockState below = level.getBlockState(pos.below());
             return below.is(this) && below.getValue(HALF) == DoubleBlockHalf.LOWER && below.getValue(IS_DOUBLE);
         }
-        // Lower half must be on farmland and not submerged
-        BlockState below = level.getBlockState(pos.below());
-        boolean onFarmland = below.getBlock() instanceof FarmBlock;
-        return onFarmland && level.getRawBrightness(pos, 0) >= 8;
+        return super.canSurvive(state, level, pos);
     }
 
     @Override protected boolean mayPlaceOn(BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos) {
@@ -215,7 +215,7 @@ public class AlchemistAshCropBlock extends CropBlock {
         }
     }
 
-    // Copied vanilla logic (slightly adapted) for growth speed weighting
+    // Kept only for the row/diagonal weighting used by older worlds.
     protected static float getGrowthSpeed(Block block, BlockGetter level, BlockPos pos) {
         float f = 1.0F;
         BlockPos belowPos = pos.below();

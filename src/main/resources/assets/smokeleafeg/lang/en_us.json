@@ -48,7 +48,7 @@
   "item.smokeleafeg.amethyst_haze_potion.effect.empty": "Amethyst Haze Potion",
   "item.smokeleafeg.driftleaf_potion.effect.empty": "Driftleaf Potion",
   "item.smokeleafeg.skybud_potion.effect.empty": "Skybud Potion",
-  "item.smokeleafeg.alchemist_ash_potion.effect.empty": "Alchemist’s Ash Potion",
+  "item.smokeleafeg.alchemist_ash_potion.effect.empty": "Alchemist's Ash Potion",
   "item.smokeleafeg.cloudpetal_potion.effect.cloudpetal": "Cloudpetal Potion",
   "item.smokeleafeg.daydream_bloom_potion.effect.daydream_bloom": "Daydream Bloom Potion",
   "item.smokeleafeg.crimson_emberleaf_potion.effect.crimson_emberleaf": "Crimson Emberleaf Potion",
@@ -69,5 +69,10 @@
   "item.minecraft.potion.effect.skybud": "Skybud Potion",
   "item.minecraft.potion.effect.midnight_glow": "Midnight Glow Potion",
   "item.minecraft.potion.effect.alchemist_ash": "Alchemist's Ash Potion",
-  "effect.smokeleafeg.creative_flight" : "Can't get down!"
+  "effect.smokeleafeg.creative_flight" : "Can't get down!",
+  "jei.smokeleafeg.info.seeds": "Plant Smokeleaf seeds on farmland. Mature plants grow into two-block crops and drop both smokeleaf and replacement seeds.",
+  "jei.smokeleafeg.info.strains": "Smokeleaf strains are harvested from mature crops. Use them in shaped cookie recipes or brew them with an Awkward Potion in a Brewing Stand.",
+  "jei.smokeleafeg.info.cookies": "Smokeleaf cookies are crafted from wheat and a matching smokeleaf strain. They give shorter food-based versions of the strain effects.",
+  "jei.smokeleafeg.info.potions": "Smokeleaf potions brew from an Awkward Potion plus the matching smokeleaf strain. JEI shows these in the Brewing category when JEI is installed.",
+  "jei.smokeleafeg.info.workstations": "The Cookie Oven and Germination Table serve as Smokeleaf villager job sites. The Cookie Tray is used by Smokeleaf Dealer trades and recipes."
 }
