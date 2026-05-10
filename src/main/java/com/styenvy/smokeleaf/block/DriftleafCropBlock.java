@@ -24,7 +24,6 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.storage.loot.LootParams;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -35,7 +34,6 @@ import org.jetbrains.annotations.NotNull;
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 public class DriftleafCropBlock extends CropBlock {
     public static final int MAX_AGE = 3;
@@ -181,9 +179,7 @@ public class DriftleafCropBlock extends CropBlock {
     public @NotNull List<ItemStack> getDrops(@NotNull BlockState state, @NotNull LootParams.Builder builder) {
         List<ItemStack> drops = new ArrayList<>();
         int age = this.getAge(state);
-        RandomSource rnd = builder.getOptionalParameter(LootContextParams.THIS_ENTITY) != null
-                ? Objects.requireNonNull(builder.getOptionalParameter(LootContextParams.THIS_ENTITY)).getRandom()
-                : RandomSource.create();
+        RandomSource rnd = builder.getLevel().getRandom();
 
         if (state.getValue(HALF) == DoubleBlockHalf.LOWER || !state.getValue(IS_DOUBLE)) {
             drops.add(new ItemStack(this.getBaseSeedId()));
