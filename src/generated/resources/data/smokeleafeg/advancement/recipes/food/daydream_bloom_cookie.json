@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_daydream_bloom": {
+      "conditions": {
+        "items": [
+          {
+            "items": "smokeleafeg:daydream_bloom"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "smokeleafeg:daydream_bloom_cookie"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_daydream_bloom"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "smokeleafeg:daydream_bloom_cookie"
+    ]
+  }
+}

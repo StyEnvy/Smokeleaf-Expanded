@@ -4,14 +4,22 @@ import com.styenvy.smokeleaf.SmokeLeafEG;
 import com.styenvy.smokeleaf.item.ModItems;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.recipe.vanilla.IJeiBrewingRecipe;
+import mezz.jei.api.recipe.vanilla.IVanillaRecipeFactory;
 import mezz.jei.api.registration.IExtraIngredientRegistration;
 import mezz.jei.api.registration.IIngredientAliasRegistration;
 import mezz.jei.api.registration.IModInfoRegistration;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.ItemLike;
 
 import java.util.List;
@@ -70,6 +78,13 @@ public final class SmokeleafJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(cookieStacks(), Component.translatable("jei.smokeleafeg.info.cookies"));
         registration.addItemStackInfo(potionStacks(), Component.translatable("jei.smokeleafeg.info.potions"));
         registration.addItemStackInfo(workstationStacks(), Component.translatable("jei.smokeleafeg.info.workstations"));
+
+        registration.addRecipes(RecipeTypes.BREWING, brewingRecipes(registration.getVanillaRecipeFactory()));
+    }
+
+    @Override
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        registration.addRecipeCatalysts(RecipeTypes.BREWING, Items.BREWING_STAND);
     }
 
     private static List<ItemStack> seedStacks() {
@@ -138,6 +153,38 @@ public final class SmokeleafJeiPlugin implements IModPlugin {
                 stack(ModItems.GERMINATION_TABLE.get()),
                 stack(ModItems.COOKIE_TRAY.get())
         );
+    }
+
+    private static List<IJeiBrewingRecipe> brewingRecipes(IVanillaRecipeFactory factory) {
+        ItemStack awkwardPotion = awkwardPotionStack();
+        return List.of(
+                brewingRecipe(factory, "dreambloom", ModItems.DREAMBLOOM.get(), ModItems.DREAMBLOOM_POTION.get(), awkwardPotion),
+                brewingRecipe(factory, "amethyst_haze", ModItems.AMETHYST_HAZE.get(), ModItems.AMETHYST_HAZE_POTION.get(), awkwardPotion),
+                brewingRecipe(factory, "cloudpetal", ModItems.CLOUDPETAL.get(), ModItems.CLOUDPETAL_POTION.get(), awkwardPotion),
+                brewingRecipe(factory, "crimson_emberleaf", ModItems.CRIMSON_EMBERLEAF.get(), ModItems.CRIMSON_EMBERLEAF_POTION.get(), awkwardPotion),
+                brewingRecipe(factory, "daydream_bloom", ModItems.DAYDREAM_BLOOM.get(), ModItems.DAYDREAM_BLOOM_POTION.get(), awkwardPotion),
+                brewingRecipe(factory, "runegrass", ModItems.RUNEGRASS.get(), ModItems.RUNEGRASS_POTION.get(), awkwardPotion),
+                brewingRecipe(factory, "skybud", ModItems.SKYBUD.get(), ModItems.SKYBUD_POTION.get(), awkwardPotion),
+                brewingRecipe(factory, "driftleaf", ModItems.DRIFTLEAF.get(), ModItems.DRIFTLEAF_POTION.get(), awkwardPotion),
+                brewingRecipe(factory, "midnight_glow", ModItems.MIDNIGHT_GLOW.get(), ModItems.MIDNIGHT_GLOW_POTION.get(), awkwardPotion),
+                brewingRecipe(factory, "alchemist_ash", ModItems.ALCHEMIST_ASH.get(), ModItems.ALCHEMIST_ASH_POTION.get(), awkwardPotion)
+        );
+    }
+
+    private static IJeiBrewingRecipe brewingRecipe(IVanillaRecipeFactory factory, String name, ItemLike ingredient,
+                                                   ItemLike result, ItemStack inputPotion) {
+        return factory.createBrewingRecipe(
+                List.of(stack(ingredient)),
+                inputPotion.copy(),
+                stack(result),
+                ResourceLocation.fromNamespaceAndPath(SmokeLeafEG.MODID, "brewing/" + name)
+        );
+    }
+
+    private static ItemStack awkwardPotionStack() {
+        ItemStack stack = Items.POTION.getDefaultInstance();
+        stack.set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.AWKWARD));
+        return stack;
     }
 
     private static ItemStack stack(ItemLike item) {

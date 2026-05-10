@@ -1,6 +1,7 @@
 package com.styenvy.smokeleaf;
 
 import com.styenvy.smokeleaf.block.ModBlocks;
+import com.styenvy.smokeleaf.data.SmokeleafDataGenerators;
 import com.styenvy.smokeleaf.item.ModCreativeTabs;
 import com.styenvy.smokeleaf.item.ModItems;
 import com.styenvy.smokeleaf.potion.ModBrewingRecipes;
@@ -36,6 +37,7 @@ public class SmokeLeafEG {
 
         // Lifecycle
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(SmokeleafDataGenerators::gatherData);
         if (dist.isClient()) modEventBus.addListener(this::clientSetup);
 
         // GAME-bus listeners (no annotations needed)

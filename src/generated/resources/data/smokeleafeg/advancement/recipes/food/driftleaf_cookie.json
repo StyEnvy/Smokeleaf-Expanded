@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_driftleaf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "smokeleafeg:driftleaf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "smokeleafeg:driftleaf_cookie"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_driftleaf"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "smokeleafeg:driftleaf_cookie"
+    ]
+  }
+}

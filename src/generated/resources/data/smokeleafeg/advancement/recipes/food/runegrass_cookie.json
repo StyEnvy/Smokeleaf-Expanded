@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_runegrass": {
+      "conditions": {
+        "items": [
+          {
+            "items": "smokeleafeg:runegrass"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "smokeleafeg:runegrass_cookie"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_runegrass"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "smokeleafeg:runegrass_cookie"
+    ]
+  }
+}

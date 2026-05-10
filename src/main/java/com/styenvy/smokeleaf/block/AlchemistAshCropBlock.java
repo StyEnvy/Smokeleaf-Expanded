@@ -100,8 +100,7 @@ public class AlchemistAshCropBlock extends CropBlock {
             if (age < this.getMaxAge()) {
                 float speed = getGrowthSpeed(state, level, pos);
                 boolean shouldGrow = random.nextInt((int)(25.0F / speed) + 1) == 0;
-                if (CommonHooks.canCropGrow(level, pos, state, shouldGrow)) {
-                    applyAge(level, pos, state, age + 1);
+                if (CommonHooks.canCropGrow(level, pos, state, shouldGrow) && applyAge(level, pos, state, age + 1)) {
                     CommonHooks.fireCropGrowPost(level, pos, state);
                 }
             }
@@ -163,6 +162,15 @@ public class AlchemistAshCropBlock extends CropBlock {
     }
 
     @Override
+    protected void tick(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, @NotNull RandomSource random) {
+        if (state.getValue(HALF) == DoubleBlockHalf.UPPER) return;
+        int age = this.getAge(state);
+        if (age >= 2 && age <= this.getMaxAge()) {
+            applyAge(level, pos, state, age);
+        }
+    }
+
+    @Override
     public @NotNull List<ItemStack> getDrops(@NotNull BlockState state, @NotNull LootParams.Builder builder) {
         List<ItemStack> drops = new ArrayList<>();
         final int age = this.getAge(state);
@@ -186,19 +194,25 @@ public class AlchemistAshCropBlock extends CropBlock {
         return drops;
     }
 
-    private void applyAge(Level level, BlockPos pos, BlockState state, int newAge) {
+    private boolean applyAge(Level level, BlockPos pos, BlockState state, int newAge) {
         boolean wasDouble = state.getValue(IS_DOUBLE);
         boolean shouldBeDouble = newAge >= 2;
+        BlockPos abovePos = pos.above();
+        BlockState above = level.getBlockState(abovePos);
+        boolean hasUpper = above.is(this) && above.getValue(HALF) == DoubleBlockHalf.UPPER;
+
+        if (shouldBeDouble && !hasUpper && !level.isEmptyBlock(abovePos)) {
+            if (level instanceof ServerLevel sl) sl.scheduleTick(pos, this, 20);
+            return false;
+        }
 
         // Update lower
         BlockState newLower = state.setValue(AGE, newAge).setValue(HALF, DoubleBlockHalf.LOWER).setValue(IS_DOUBLE, shouldBeDouble);
         level.setBlock(pos, newLower, Block.UPDATE_ALL);
 
-        BlockPos abovePos = pos.above();
         if (shouldBeDouble) {
-            BlockState above = level.getBlockState(abovePos);
             // Place or update upper
-            if (!above.is(this) || above.getValue(HALF) != DoubleBlockHalf.UPPER) {
+            if (!hasUpper) {
                 level.setBlock(abovePos, this.defaultBlockState()
                         .setValue(AGE, newAge)
                         .setValue(HALF, DoubleBlockHalf.UPPER)
@@ -208,11 +222,11 @@ public class AlchemistAshCropBlock extends CropBlock {
             }
         } else if (wasDouble) {
             // Remove upper if present
-            BlockState above = level.getBlockState(abovePos);
             if (above.is(this) && above.getValue(HALF) == DoubleBlockHalf.UPPER) {
                 level.setBlock(abovePos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
             }
         }
+        return true;
     }
 
     // Kept only for the row/diagonal weighting used by older worlds.

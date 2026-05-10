@@ -94,8 +94,7 @@ public class DriftleafCropBlock extends CropBlock {
             if (age < this.getMaxAge()) {
                 float speed = getGrowthSpeed(state, level, pos);
                 boolean shouldGrow = random.nextInt((int)(25.0F / speed) + 1) == 0;
-                if (CommonHooks.canCropGrow(level, pos, state, shouldGrow)) {
-                    applyAge(level, pos, state, age + 1);
+                if (CommonHooks.canCropGrow(level, pos, state, shouldGrow) && applyAge(level, pos, state, age + 1)) {
                     CommonHooks.fireCropGrowPost(level, pos, state);
                 }
             }
@@ -134,11 +133,18 @@ public class DriftleafCropBlock extends CropBlock {
     public @NotNull BlockState playerWillDestroy(Level level, @NotNull BlockPos pos, @NotNull BlockState state, @NotNull Player player) {
         if (!level.isClientSide && state.getValue(IS_DOUBLE)) {
             DoubleBlockHalf half = state.getValue(HALF);
-            BlockPos otherPos = (half == DoubleBlockHalf.LOWER) ? pos.above() : pos.below();
-            BlockState other = level.getBlockState(otherPos);
-            if (other.is(this) && other.getValue(HALF) != half) {
-                level.setBlock(otherPos, Blocks.AIR.defaultBlockState(), 35);
-                level.levelEvent(player, 2001, otherPos, Block.getId(other));
+            if (half == DoubleBlockHalf.LOWER) {
+                BlockPos upperPos = pos.above();
+                BlockState upper = level.getBlockState(upperPos);
+                if (upper.is(this) && upper.getValue(HALF) == DoubleBlockHalf.UPPER) {
+                    level.destroyBlock(upperPos, false, player);
+                }
+            } else {
+                BlockPos lowerPos = pos.below();
+                BlockState lower = level.getBlockState(lowerPos);
+                if (lower.is(this) && lower.getValue(HALF) == DoubleBlockHalf.LOWER) {
+                    level.destroyBlock(lowerPos, !player.isCreative(), player);
+                }
             }
         }
         return super.playerWillDestroy(level, pos, state, player);
@@ -163,6 +169,15 @@ public class DriftleafCropBlock extends CropBlock {
     }
 
     @Override
+    protected void tick(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, @NotNull RandomSource random) {
+        if (state.getValue(HALF) == DoubleBlockHalf.UPPER) return;
+        int age = this.getAge(state);
+        if (age >= 2 && age <= this.getMaxAge()) {
+            applyAge(level, pos, state, age);
+        }
+    }
+
+    @Override
     public @NotNull List<ItemStack> getDrops(@NotNull BlockState state, @NotNull LootParams.Builder builder) {
         List<ItemStack> drops = new ArrayList<>();
         int age = this.getAge(state);
@@ -181,7 +196,7 @@ public class DriftleafCropBlock extends CropBlock {
         return drops;
     }
 
-    private void applyAge(Level level, BlockPos pos, BlockState state, int newAge) {
+    private boolean applyAge(Level level, BlockPos pos, BlockState state, int newAge) {
         newAge = Math.min(newAge, this.getMaxAge());
 
         // Single-block stages (0–1)
@@ -189,7 +204,7 @@ public class DriftleafCropBlock extends CropBlock {
             level.setBlock(pos, this.getStateForAge(newAge)
                     .setValue(HALF, DoubleBlockHalf.LOWER)
                     .setValue(IS_DOUBLE, false), 3);
-            return;
+            return true;
         }
 
         // Double-block stages (2–3)
@@ -199,8 +214,8 @@ public class DriftleafCropBlock extends CropBlock {
 
         if (!hasUpper) {
             if (!level.isEmptyBlock(upperPos) && !upperState.is(this)) {
-                if (level instanceof ServerLevel sl) sl.scheduleTick(pos, this, 2);
-                return;
+                if (level instanceof ServerLevel sl) sl.scheduleTick(pos, this, 20);
+                return false;
             }
             level.setBlock(upperPos, this.defaultBlockState()
                     .setValue(AGE, newAge)
@@ -221,6 +236,7 @@ public class DriftleafCropBlock extends CropBlock {
             sl.getChunkSource().getLightEngine().checkBlock(pos);
             sl.getChunkSource().getLightEngine().checkBlock(upperPos);
         }
+        return true;
     }
 
     protected static float getGrowthSpeed(Block block, BlockGetter level, BlockPos pos) {
