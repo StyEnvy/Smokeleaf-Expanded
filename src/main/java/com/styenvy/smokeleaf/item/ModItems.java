@@ -97,28 +97,28 @@ public class ModItems {
             .effect(() -> new MobEffectInstance(MobEffects.JUMP, 20 * 60, 1), 1.0F)
             .alwaysEdible().build();
     public static final DeferredHolder<Item, Item> CLOUDPETAL_COOKIE = ITEMS.register("cloudpetal_cookie",
-            () -> new Item(new Item.Properties().food(CLOUDPETAL_COOKIE_FOOD).stacksTo(64)));
+            () -> new SmokeleafCookieItem(new Item.Properties().food(CLOUDPETAL_COOKIE_FOOD).stacksTo(64)));
 
     private static final FoodProperties DAYDREAM_BLOOM_COOKIE_FOOD = new FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.5F)
             .effect(() -> new MobEffectInstance(MobEffects.CONDUIT_POWER, 20 * 60, 0), 1.0F)
             .alwaysEdible().build();
     public static final DeferredHolder<Item, Item> DAYDREAM_BLOOM_COOKIE = ITEMS.register("daydream_bloom_cookie",
-            () -> new Item(new Item.Properties().food(DAYDREAM_BLOOM_COOKIE_FOOD).stacksTo(64)));
+            () -> new SmokeleafCookieItem(new Item.Properties().food(DAYDREAM_BLOOM_COOKIE_FOOD).stacksTo(64)));
 
     private static final FoodProperties CRIMSON_EMBERLEAF_COOKIE_FOOD = new FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.5F)
             .effect(() -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 60, 0), 1.0F)
             .alwaysEdible().build();
     public static final DeferredHolder<Item, Item> CRIMSON_EMBERLEAF_COOKIE = ITEMS.register("crimson_emberleaf_cookie",
-            () -> new Item(new Item.Properties().food(CRIMSON_EMBERLEAF_COOKIE_FOOD).stacksTo(64)));
+            () -> new SmokeleafCookieItem(new Item.Properties().food(CRIMSON_EMBERLEAF_COOKIE_FOOD).stacksTo(64)));
 
     private static final FoodProperties DREAMBLOOM_COOKIE_FOOD = new FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.5F)
             .effect(() -> new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 60, 0), 1.0F)
             .alwaysEdible().build();
     public static final DeferredHolder<Item, Item> DREAMBLOOM_COOKIE = ITEMS.register("dreambloom_cookie",
-            () -> new Item(new Item.Properties().food(DREAMBLOOM_COOKIE_FOOD).stacksTo(64)));
+            () -> new SmokeleafCookieItem(new Item.Properties().food(DREAMBLOOM_COOKIE_FOOD).stacksTo(64)));
 
     private static final FoodProperties RUNEGRASS_COOKIE_FOOD = new FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.5F)
@@ -126,7 +126,7 @@ public class ModItems {
             .effect(() -> new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 20 * 60, 0), 1.0F)
             .alwaysEdible().build();
     public static final DeferredHolder<Item, Item> RUNEGRASS_COOKIE = ITEMS.register("runegrass_cookie",
-            () -> new Item(new Item.Properties().food(RUNEGRASS_COOKIE_FOOD).stacksTo(64)));
+            () -> new SmokeleafCookieItem(new Item.Properties().food(RUNEGRASS_COOKIE_FOOD).stacksTo(64)));
 
     private static final FoodProperties MIDNIGHT_GLOW_COOKIE_FOOD = new FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.5F)
@@ -134,28 +134,28 @@ public class ModItems {
             .effect(() -> new MobEffectInstance(MobEffects.GLOWING, 20 * 60, 0), 1.0F)
             .alwaysEdible().build();
     public static final DeferredHolder<Item, Item> MIDNIGHT_GLOW_COOKIE = ITEMS.register("midnight_glow_cookie",
-            () -> new Item(new Item.Properties().food(MIDNIGHT_GLOW_COOKIE_FOOD).stacksTo(64)));
+            () -> new SmokeleafCookieItem(new Item.Properties().food(MIDNIGHT_GLOW_COOKIE_FOOD).stacksTo(64)));
 
     private static final FoodProperties AMETHYST_HAZE_COOKIE_FOOD = new FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.5F)
             .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 60, 1), 1.0F)
             .alwaysEdible().build();
     public static final DeferredHolder<Item, Item> AMETHYST_HAZE_COOKIE = ITEMS.register("amethyst_haze_cookie",
-            () -> new Item(new Item.Properties().food(AMETHYST_HAZE_COOKIE_FOOD).stacksTo(64)));
+            () -> new SmokeleafCookieItem(new Item.Properties().food(AMETHYST_HAZE_COOKIE_FOOD).stacksTo(64)));
 
     private static final FoodProperties DRIFTLEAF_COOKIE_FOOD = new FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.5F)
             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 60, 1), 1.0F)
             .alwaysEdible().build();
     public static final DeferredHolder<Item, Item> DRIFTLEAF_COOKIE = ITEMS.register("driftleaf_cookie",
-            () -> new Item(new Item.Properties().food(DRIFTLEAF_COOKIE_FOOD).stacksTo(64)));
+            () -> new SmokeleafCookieItem(new Item.Properties().food(DRIFTLEAF_COOKIE_FOOD).stacksTo(64)));
 
     private static final FoodProperties SKYBUD_COOKIE_FOOD = new FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.5F)
             .effect(() -> new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 30, 0), 1.0F)
             .alwaysEdible().build();
     public static final DeferredHolder<Item, Item> SKYBUD_COOKIE = ITEMS.register("skybud_cookie",
-            () -> new Item(new Item.Properties().food(SKYBUD_COOKIE_FOOD).stacksTo(64)));
+            () -> new SmokeleafCookieItem(new Item.Properties().food(SKYBUD_COOKIE_FOOD).stacksTo(64)));
 
     private static final FoodProperties ALCHEMIST_ASH_COOKIE_FOOD = new FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.5F)
@@ -163,5 +163,5 @@ public class ModItems {
             .effect(() -> new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 20 * 60, 0), 1.0F)
             .alwaysEdible().build();
     public static final DeferredHolder<Item, Item> ALCHEMIST_ASH_COOKIE = ITEMS.register("alchemist_ash_cookie",
-            () -> new Item(new Item.Properties().food(ALCHEMIST_ASH_COOKIE_FOOD).stacksTo(64)));
+            () -> new SmokeleafCookieItem(new Item.Properties().food(ALCHEMIST_ASH_COOKIE_FOOD).stacksTo(64)));
 }

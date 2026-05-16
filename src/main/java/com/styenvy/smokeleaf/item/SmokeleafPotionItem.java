@@ -9,10 +9,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PotionItem;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
 import org.jetbrains.annotations.NotNull;
 
+import net.minecraft.network.chat.Component;
+import java.util.List;
 import java.util.function.Supplier;
 
 /**
@@ -36,6 +39,20 @@ public class SmokeleafPotionItem extends PotionItem {
         Holder<Potion> holder = BuiltInRegistries.POTION.getHolderOrThrow(this.potionKey.get());
         stack.set(DataComponents.POTION_CONTENTS, new PotionContents(holder));
         return stack;
+    }
+
+    @Override
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context,
+                                @NotNull List<Component> tooltipComponents, @NotNull TooltipFlag tooltipFlag) {
+        if (stack.has(DataComponents.POTION_CONTENTS)) {
+            super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+            return;
+        }
+
+        ItemStack tooltipStack = stack.copy();
+        Holder<Potion> holder = BuiltInRegistries.POTION.getHolderOrThrow(this.potionKey.get());
+        tooltipStack.set(DataComponents.POTION_CONTENTS, new PotionContents(holder));
+        super.appendHoverText(tooltipStack, context, tooltipComponents, tooltipFlag);
     }
 
     /**

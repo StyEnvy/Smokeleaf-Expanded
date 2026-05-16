@@ -70,6 +70,7 @@
   "item.minecraft.potion.effect.midnight_glow": "Midnight Glow Potion",
   "item.minecraft.potion.effect.alchemist_ash": "Alchemist's Ash Potion",
   "effect.smokeleafeg.creative_flight" : "Can't get down!",
+  "tooltip.smokeleafeg.when_eaten": "When Eaten:",
   "jei.smokeleafeg.info.seeds": "Plant Smokeleaf seeds on farmland. Mature plants grow into two-block crops and drop both smokeleaf and replacement seeds.",
   "jei.smokeleafeg.info.strains": "Smokeleaf strains are harvested from mature crops. Use them in shaped cookie recipes or brew them with an Awkward Potion in a Brewing Stand.",
   "jei.smokeleafeg.info.cookies": "Smokeleaf cookies are crafted from wheat and a matching smokeleaf strain. They give shorter food-based versions of the strain effects.",
